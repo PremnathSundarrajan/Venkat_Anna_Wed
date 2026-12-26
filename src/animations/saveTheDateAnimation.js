@@ -4,33 +4,25 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+
 function waitForImage(image) {
   return new Promise((resolve) => {
     if (!image) return resolve()
 
-    const finish = async () => {
+    // Image is already loaded. Don't wait for decode().
+    if (image.complete) {
       if (image.naturalWidth === 0) {
         console.warn('Image failed to load:', image.src)
-        return resolve()
       }
-
-      try {
-        await image.decode?.()
-      } catch (error) {
-        console.warn('Image decode warning:', error)
-      }
-
-      resolve()
+      return resolve()
     }
 
-    if (image.complete) {
-      finish()
-    } else {
-      image.addEventListener('load', finish, { once: true })
-      image.addEventListener('error', resolve, { once: true })
-    }
+    // Start as soon as the browser finishes loading the image.
+    image.addEventListener('load', resolve, { once: true })
+    image.addEventListener('error', resolve, { once: true })
   })
 }
+
 
 export function createSaveTheDateAnimation({
   context,
