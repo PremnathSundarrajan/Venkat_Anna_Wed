@@ -47,9 +47,12 @@ export function createSaveTheDateAnimation({
       clearProps: 'opacity,visibility,transform',
     })
 
-    gsap.set([date, heading, flowerImage, templeLayer], {
+    gsap.set([date, heading, flowerImage], {
       autoAlpha: 0,
     })
+      gsap.set(templeLayer, {
+    y: 180,
+  })
   })
 
   async function startAnimation() {
@@ -69,29 +72,34 @@ export function createSaveTheDateAnimation({
       })
 
       // Date
-      entrance.fromTo(
-        date,
-        { autoAlpha: 0 },
-        {
-          autoAlpha: 1,
-          duration: 4,
-          ease: 'power1.inOut',
-        },
-        0
-      )
-
-      // Heading
-      entrance.fromTo(
-        heading,
-        { autoAlpha: 0 },
-        {
-          autoAlpha: 1,
-          duration: 4,
-          ease: 'power1.inOut',
-        },
-        0
-      )
-
+     entrance.fromTo(
+  date,
+  {
+    autoAlpha: 0,
+    y: 80,
+  },
+  {
+    autoAlpha: 1,
+    y: 0,
+    duration: 4.5,
+    ease: 'power3.out',
+  },
+  0
+)
+entrance.fromTo(
+  heading,
+  {
+    autoAlpha: 0,
+    y: 80,
+  },
+  {
+    autoAlpha: 1,
+    y: 0,
+    duration: 4.5,
+    ease: 'power3.out',
+  },
+  0
+)
       // Flowers slide horizontally
       entrance.fromTo(
         flowerImage,
@@ -112,11 +120,11 @@ export function createSaveTheDateAnimation({
       entrance.fromTo(
         templeLayer,
         {
-          autoAlpha: 0,
+          
           y: 180,
         },
         {
-          autoAlpha: 1,
+         
           y: 0,
           duration: 3.5,
           ease: 'power3.out',
