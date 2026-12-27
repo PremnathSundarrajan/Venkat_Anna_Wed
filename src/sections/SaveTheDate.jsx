@@ -14,11 +14,14 @@ const assets = {
 
 export default function SaveTheDate() {
   const sceneRef = useRef(null)
+
   const backgroundRef = useRef(null)
   const dateRef = useRef(null)
   const headingRef = useRef(null)
   const headingImageRef = useRef(null)
+
   const flowerImageRef = useRef(null)
+
   const templeLayerRef = useRef(null)
   const templeImageRef = useRef(null)
 
@@ -59,7 +62,6 @@ export default function SaveTheDate() {
     >
       <div className="save-the-date__artboard">
 
-        {/* Original watercolor background */}
         <img
           className="save-the-date__background"
           src={assets.background}
@@ -71,7 +73,6 @@ export default function SaveTheDate() {
           fetchPriority="high"
         />
 
-        {/* Wedding date */}
         <img
           className="save-the-date__date"
           src={assets.date}
@@ -81,7 +82,6 @@ export default function SaveTheDate() {
           ref={dateRef}
         />
 
-        {/* Save the Date heading */}
         <h1
           className="save-the-date__heading"
           ref={headingRef}
@@ -96,10 +96,11 @@ export default function SaveTheDate() {
             ref={headingImageRef}
           />
 
-          <span>Save the Date — Scroll to know more</span>
+          <span>
+            Save the Date — Scroll to know more
+          </span>
         </h1>
 
-        {/* Floral decoration */}
         <div
           className="save-the-date__flower-layer"
           aria-hidden="true"
@@ -114,7 +115,6 @@ export default function SaveTheDate() {
           />
         </div>
 
-        {/* Temple */}
         <div
           className="save-the-date__temple-layer"
           ref={templeLayerRef}

@@ -1,28 +1,37 @@
-
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// Avoid refreshes caused by mobile browser address-bar resizing.
+ScrollTrigger.config({
+  ignoreMobileResize: true,
+})
 
 function waitForImage(image) {
-  return new Promise((resolve) => {
-    if (!image) return resolve()
+  if (!image) return Promise.resolve()
 
-    // Image is already loaded. Don't wait for decode().
-    if (image.complete) {
-      if (image.naturalWidth === 0) {
-        console.warn('Image failed to load:', image.src)
+  return new Promise((resolve) => {
+    const finish = async () => {
+      if (image.decode && image.naturalWidth > 0) {
+        try {
+          await image.decode()
+        } catch {
+          // Continue if decoding fails.
+        }
       }
-      return resolve()
+
+      resolve()
     }
 
-    // Start as soon as the browser finishes loading the image.
-    image.addEventListener('load', resolve, { once: true })
-    image.addEventListener('error', resolve, { once: true })
+    if (image.complete) {
+      finish()
+    } else {
+      image.addEventListener('load', finish, { once: true })
+      image.addEventListener('error', resolve, { once: true })
+    }
   })
 }
-
 
 export function createSaveTheDateAnimation({
   context,
@@ -33,27 +42,15 @@ export function createSaveTheDateAnimation({
   heading,
   flowerImage,
   templeLayer,
+  templeImage,
 }) {
   let disposed = false
   let entrance = null
   let zoom = null
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return () => {}
-  }
-
-  context.add(() => {
-    gsap.set(background, {
-      clearProps: 'opacity,visibility,transform',
-    })
-
-    gsap.set([date, heading, flowerImage], {
-      autoAlpha: 0,
-    })
-      gsap.set(templeLayer, {
-    y: 180,
-  })
-  })
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
 
   async function startAnimation() {
     await Promise.all(images.map(waitForImage))
@@ -61,54 +58,94 @@ export function createSaveTheDateAnimation({
     if (disposed) return
 
     context.add(() => {
-      // INTRO ANIMATION
-      entrance = gsap.timeline({
-        onComplete: () => {
-          gsap.set(
-            [date, heading, flowerImage],
-            { clearProps: 'willChange' }
-          )
+      // Initial states
+      gsap.set(background, {
+        autoAlpha: reduceMotion ? 1 : 0,
+      })
+
+      gsap.set([date, heading], {
+        autoAlpha: reduceMotion ? 1 : 0,
+        y: reduceMotion ? 0 : 80,
+      })
+
+      gsap.set(flowerImage, {
+        x: reduceMotion ? 0 : -120,
+        autoAlpha: 0.84,
+      })
+
+      gsap.set(templeLayer, {
+        y: reduceMotion ? 0 : 180,
+        autoAlpha: 1,
+      })
+
+     gsap.set(templeImage, {
+  xPercent: -50,
+  yPercent: 0,
+  scale: 1,
+  transformOrigin: '50% 90%',
+})
+
+      if (reduceMotion) return
+
+      // Scroll zoom
+      zoom = gsap.timeline({
+        scrollTrigger: {
+          trigger: scene,
+          start: 'top top',
+          end: () => `+=${window.innerHeight * 3}`,
+          pin: scene,
+          pinSpacing: true,
+          scrub: 1.5,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       })
 
-      // Date
-     entrance.fromTo(
-  date,
-  {
-    autoAlpha: 0,
-    y: 80,
-  },
-  {
-    autoAlpha: 1,
-    y: 0,
-    duration: 4.5,
-    ease: 'power3.out',
-  },
-  0
-)
-entrance.fromTo(
-  heading,
-  {
-    autoAlpha: 0,
-    y: 80,
-  },
-  {
-    autoAlpha: 1,
-    y: 0,
-    duration: 4.5,
-    ease: 'power3.out',
-  },
-  0
-)
-      // Flowers slide horizontally
-      entrance.fromTo(
+      zoom.to(templeImage, {
+        scale: 5.2,
+        yPercent: -45,
+        transformOrigin: '50% 90%',
+        ease: 'none',
+      })
+
+      // Entrance animation
+      entrance = gsap.timeline()
+
+      entrance.to(
+        background,
+        {
+          autoAlpha: 1,
+          duration: 2.5,
+          ease: 'power1.inOut',
+        },
+        0
+      )
+
+      entrance.to(
+        date,
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 4.5,
+          ease: 'power3.out',
+        },
+        0
+      )
+
+      entrance.to(
+        heading,
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 4.5,
+          ease: 'power3.out',
+        },
+        0
+      )
+
+      entrance.to(
         flowerImage,
         {
-          autoAlpha: 0.84,
-          x: -120,
-        },
-        {
-          autoAlpha: 0.84,
           x: 0,
           duration: 2.5,
           ease: 'power2.out',
@@ -116,43 +153,18 @@ entrance.fromTo(
         0
       )
 
-      // Temple slides upward
-      entrance.fromTo(
+      entrance.to(
         templeLayer,
         {
-          
-          y: 180,
-        },
-        {
-         
           y: 0,
           duration: 3.5,
           ease: 'power3.out',
         },
         0
       )
-
-      // SCROLL ANIMATION: Zoom into the temple entrance
-      zoom = gsap.timeline({
-        scrollTrigger: {
-          trigger: scene,
-          start: 'top top',
-          end: () => `+=${window.innerHeight * 2.5}`,
-          pin: scene,
-          pinSpacing: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      })
-
-      zoom.to(templeLayer, {
-        scale: 5.2,
-        yPercent: -55,
-        transformOrigin: '50% 90%',
-        ease: 'none',
-      })
     })
+
+    ScrollTrigger.refresh()
   }
 
   startAnimation().catch((error) => {
@@ -161,9 +173,14 @@ entrance.fromTo(
 
   return () => {
     disposed = true
+
     entrance?.kill()
-    zoom?.scrollTrigger?.kill()
-    zoom?.kill()
+
+    if (zoom) {
+      zoom.scrollTrigger?.kill()
+      zoom.kill()
+    }
+
     entrance = null
     zoom = null
   }
