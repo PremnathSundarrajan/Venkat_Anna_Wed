@@ -90,24 +90,27 @@ export function createSaveTheDateAnimation({
 
       // SCROLL ZOOM
       zoom = gsap.timeline({
-        scrollTrigger: {
-          trigger: scene,
-          start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * 3)}`,
-          pin: scene,
-          pinSpacing: true,
-          scrub: 1.2,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      })
+  scrollTrigger: {
+    trigger: scene,
+    start: 'top top',
 
-      zoom.to(templeImage, {
-        scale: 5.2,
-        yPercent: -45,
-        ease: 'none',
-      })
+    // Use the actual scene height, not window.innerHeight.
+    end: () => `+=${scene.clientHeight * 3}`,
 
+    pin: scene,
+    pinSpacing: true,
+    scrub: 1.2,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+  },
+})
+
+zoom.to(templeImage, {
+  scale: 5.2,
+  yPercent: -45,
+  transformOrigin: '50% 90%',
+  ease: 'none',
+})
       // ENTRANCE ANIMATION
       entrance = gsap.timeline()
 
