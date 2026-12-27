@@ -1,4 +1,3 @@
-
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -13,7 +12,7 @@ function waitForImage(image) {
         try {
           await image.decode()
         } catch {
-          // Continue if image decoding fails.
+          // Continue if decoding fails.
         }
       }
 
@@ -54,7 +53,8 @@ export function createSaveTheDateAnimation({
     if (disposed) return
 
     context.add(() => {
-      // Initial states
+      /* INITIAL STATES */
+
       gsap.set(background, {
         autoAlpha: reduceMotion ? 1 : 0,
       })
@@ -75,11 +75,10 @@ export function createSaveTheDateAnimation({
       })
 
       /*
-       * IMPORTANT:
-       * Do not set xPercent here.
-       * CSS is responsible for horizontal centering.
-       * GSAP only controls vertical movement and scale.
+       * Do not set x or xPercent here.
+       * CSS handles the temple's horizontal centering.
        */
+
       gsap.set(templeImage, {
         scale: 1,
         yPercent: 0,
@@ -88,30 +87,33 @@ export function createSaveTheDateAnimation({
 
       if (reduceMotion) return
 
-      // SCROLL ZOOM
-  zoom = gsap.timeline({
-  scrollTrigger: {
-    trigger: scene,
-    start: 'top top',
+      /* SCROLL-DRIVEN TEMPLE ZOOM */
 
-    end: () => `+=${scene.getBoundingClientRect().height * 3}`,
+      zoom = gsap.timeline({
+        scrollTrigger: {
+          trigger: scene,
+          start: 'top top',
 
-    pin: scene,
-    pinSpacing: true,
-    scrub: 1.2,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-    refreshPriority: 1,
-  },
-})
+          // Scroll distance is based on the actual scene height.
+          end: () => `+=${Math.round(scene.clientHeight * 3)}`,
 
-zoom.to(templeImage, {
-  scale: 5.2,
-  yPercent: -45,
-  transformOrigin: '50% 90%',
-  ease: 'none',
-})
-      // ENTRANCE ANIMATION
+          pin: scene,
+          pinSpacing: true,
+
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      })
+
+      zoom.to(templeImage, {
+        scale: 5.2,
+        yPercent: -45,
+        ease: 'none',
+      })
+
+      /* INITIAL ENTRANCE ANIMATION */
+
       entrance = gsap.timeline()
 
       entrance.to(
@@ -165,6 +167,11 @@ zoom.to(templeImage, {
         },
         0
       )
+
+      // Recalculate after the browser has laid out the pinned scene.
+      requestAnimationFrame(() => {
+        if (!disposed) ScrollTrigger.refresh()
+      })
     })
   }
 
