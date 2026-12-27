@@ -89,19 +89,19 @@ export function createSaveTheDateAnimation({
       if (reduceMotion) return
 
       // SCROLL ZOOM
-      zoom = gsap.timeline({
+  zoom = gsap.timeline({
   scrollTrigger: {
     trigger: scene,
     start: 'top top',
 
-    // Use the actual scene height, not window.innerHeight.
-    end: () => `+=${scene.clientHeight * 3}`,
+    end: () => `+=${scene.getBoundingClientRect().height * 3}`,
 
     pin: scene,
     pinSpacing: true,
     scrub: 1.2,
     anticipatePin: 1,
     invalidateOnRefresh: true,
+    refreshPriority: 1,
   },
 })
 

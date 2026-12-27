@@ -1,3 +1,4 @@
+
 :root {
   font-family: Georgia, 'Times New Roman', serif;
   color: #68472f;
@@ -19,27 +20,33 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  width: 100%;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+
   background:
     radial-gradient(ellipse at 9% 12%, rgb(200 164 112 / 14%), transparent 29rem),
     radial-gradient(ellipse at 91% 87%, rgb(176 125 100 / 11%), transparent 32rem),
     #f5eee2;
 }
 
-body,
-#root,
-main {
+#root {
+  width: 100%;
+  min-height: 100vh;
   min-height: 100svh;
 }
 
 main {
-  display: grid;
-  place-items: center;
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 button,
