@@ -3,7 +3,6 @@
 
 .save-the-date {
   position: relative;
-
   width: 100%;
   height: 100vh;
   height: 100svh;
@@ -93,7 +92,6 @@
 
 .save-the-date__heading span {
   position: absolute;
-
   width: 1px;
   height: 1px;
 
@@ -126,7 +124,6 @@
 
 .save-the-date__florals {
   display: block;
-
   width: 100%;
   height: auto;
 
@@ -165,18 +162,20 @@
 
   margin: 0;
 
-  /* GSAP handles horizontal centering */
-  transform: none;
+  /* CSS handles horizontal centering. */
+  transform: translateX(-50%);
   transform-origin: 50% 90%;
 
   object-fit: contain;
   will-change: transform;
 }
+
 /* MOBILE */
 
 @media (max-width: 480px) {
   .save-the-date {
     width: 100%;
+    height: 100vh;
     height: 100svh;
     min-height: 100svh;
   }

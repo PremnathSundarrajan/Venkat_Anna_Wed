@@ -1,12 +1,8 @@
+
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
-
-// Avoid refreshes caused by mobile browser address-bar resizing.
-ScrollTrigger.config({
-  ignoreMobileResize: true,
-})
 
 function waitForImage(image) {
   if (!image) return Promise.resolve()
@@ -17,7 +13,7 @@ function waitForImage(image) {
         try {
           await image.decode()
         } catch {
-          // Continue if decoding fails.
+          // Continue if image decoding fails.
         }
       }
 
@@ -78,24 +74,29 @@ export function createSaveTheDateAnimation({
         autoAlpha: 1,
       })
 
-     gsap.set(templeImage, {
-  xPercent: -50,
-  yPercent: 0,
-  scale: 1,
-  transformOrigin: '50% 90%',
-})
+      /*
+       * IMPORTANT:
+       * Do not set xPercent here.
+       * CSS is responsible for horizontal centering.
+       * GSAP only controls vertical movement and scale.
+       */
+      gsap.set(templeImage, {
+        scale: 1,
+        yPercent: 0,
+        transformOrigin: '50% 90%',
+      })
 
       if (reduceMotion) return
 
-      // Scroll zoom
+      // SCROLL ZOOM
       zoom = gsap.timeline({
         scrollTrigger: {
           trigger: scene,
           start: 'top top',
-          end: () => `+=${window.innerHeight * 3}`,
+          end: () => `+=${Math.round(window.innerHeight * 3)}`,
           pin: scene,
           pinSpacing: true,
-          scrub: 1.5,
+          scrub: 1.2,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -104,11 +105,10 @@ export function createSaveTheDateAnimation({
       zoom.to(templeImage, {
         scale: 5.2,
         yPercent: -45,
-        transformOrigin: '50% 90%',
         ease: 'none',
       })
 
-      // Entrance animation
+      // ENTRANCE ANIMATION
       entrance = gsap.timeline()
 
       entrance.to(
@@ -163,8 +163,6 @@ export function createSaveTheDateAnimation({
         0
       )
     })
-
-    ScrollTrigger.refresh()
   }
 
   startAnimation().catch((error) => {
