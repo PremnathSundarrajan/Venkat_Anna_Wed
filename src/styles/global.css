@@ -21,13 +21,11 @@
 
 html {
   scroll-behavior: auto;
-  width: 100%;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  width: 100%;
   overflow-x: hidden;
 
   background:
@@ -38,17 +36,14 @@ body {
 
 #root {
   width: 100%;
-  min-height: 100vh;
   min-height: 100svh;
 }
 
 main {
   display: block;
   width: 100%;
-  min-height: 100vh;
   min-height: 100svh;
 }
-
 button,
 a {
   font: inherit;
