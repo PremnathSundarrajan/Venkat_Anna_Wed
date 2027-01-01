@@ -1,3 +1,4 @@
+
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -33,6 +34,7 @@ export function createSaveTheDateAnimation({
   scene,
   images,
   background,
+  textLayer,
   date,
   heading,
   flowerImage,
@@ -53,12 +55,19 @@ export function createSaveTheDateAnimation({
     if (disposed) return
 
     context.add(() => {
+
       /* INITIAL STATES */
 
       gsap.set(background, {
         autoAlpha: reduceMotion ? 1 : 0,
       })
 
+      // Parent remains visible during initial entrance.
+      gsap.set(textLayer, {
+        autoAlpha: 1,
+      })
+
+      // Individual text elements animate independently.
       gsap.set([date, heading], {
         autoAlpha: reduceMotion ? 1 : 0,
         y: reduceMotion ? 0 : 80,
@@ -69,16 +78,13 @@ export function createSaveTheDateAnimation({
         autoAlpha: 0.84,
       })
 
+      // Original temple entrance movement.
       gsap.set(templeLayer, {
         y: reduceMotion ? 0 : 180,
         autoAlpha: 1,
       })
 
-      /*
-       * Do not set x or xPercent here.
-       * CSS handles the temple's horizontal centering.
-       */
-
+      // Original temple position and scale.
       gsap.set(templeImage, {
         scale: 1,
         yPercent: 0,
@@ -87,35 +93,11 @@ export function createSaveTheDateAnimation({
 
       if (reduceMotion) return
 
-      /* SCROLL-DRIVEN TEMPLE ZOOM */
-
-      zoom = gsap.timeline({
-        scrollTrigger: {
-          trigger: scene,
-          start: 'top top',
-
-          // Scroll distance is based on the actual scene height.
-          end: () => `+=${Math.round(scene.clientHeight * 3)}`,
-
-          pin: scene,
-          pinSpacing: true,
-
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      })
-
-      zoom.to(templeImage, {
-        scale: 5.2,
-        yPercent: -45,
-        ease: 'none',
-      })
-
       /* INITIAL ENTRANCE ANIMATION */
 
       entrance = gsap.timeline()
 
+      // Background fade.
       entrance.to(
         background,
         {
@@ -126,8 +108,9 @@ export function createSaveTheDateAnimation({
         0
       )
 
+      // Date and heading fade in and move upward.
       entrance.to(
-        date,
+        [date, heading],
         {
           autoAlpha: 1,
           y: 0,
@@ -137,17 +120,7 @@ export function createSaveTheDateAnimation({
         0
       )
 
-      entrance.to(
-        heading,
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 4.5,
-          ease: 'power3.out',
-        },
-        0
-      )
-
+      // Florals slide into position.
       entrance.to(
         flowerImage,
         {
@@ -158,6 +131,7 @@ export function createSaveTheDateAnimation({
         0
       )
 
+      // Temple rises into its original position.
       entrance.to(
         templeLayer,
         {
@@ -168,9 +142,69 @@ export function createSaveTheDateAnimation({
         0
       )
 
-      // Recalculate after the browser has laid out the pinned scene.
+      /* SCROLL-DRIVEN ANIMATION */
+
+      zoom = gsap.timeline({
+        scrollTrigger: {
+          trigger: scene,
+          start: 'top top',
+
+          end: () =>
+            `+=${Math.round(window.innerHeight * 3)}`,
+
+          pin: scene,
+          pinSpacing: true,
+
+          scrub: 0.2,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      })
+
+      // TEXT FADES OUT DURING THE FIRST 4% OF SCROLL.
+      // This controls the wrapper, not its individual children.
+
+      zoom.to(
+        textLayer,
+        {
+          autoAlpha: 0,
+          duration: 0.04,
+          ease: 'power1.out',
+        },
+        0
+      )
+
+      // FLORALS FADE OUT.
+
+      zoom.to(
+        flowerImage,
+        {
+          autoAlpha: 0,
+          duration: 0.08,
+          ease: 'power1.out',
+        },
+        0
+      )
+
+      // TEMPLE ZOOMS AND MOVES UPWARD.
+
+      zoom.to(
+        templeImage,
+        {
+          scale: 5.2,
+          yPercent: -45,
+          transformOrigin: '50% 90%',
+          duration: 1,
+          ease: 'none',
+        },
+        0
+      )
+
+      // Refresh after images and layout are ready.
       requestAnimationFrame(() => {
-        if (!disposed) ScrollTrigger.refresh()
+        if (!disposed) {
+          ScrollTrigger.refresh()
+        }
       })
     })
   }

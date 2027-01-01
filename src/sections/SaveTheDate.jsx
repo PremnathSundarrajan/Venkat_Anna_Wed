@@ -16,6 +16,8 @@ export default function SaveTheDate() {
   const sceneRef = useRef(null)
 
   const backgroundRef = useRef(null)
+
+  const textLayerRef = useRef(null)
   const dateRef = useRef(null)
   const headingRef = useRef(null)
   const headingImageRef = useRef(null)
@@ -41,9 +43,13 @@ export default function SaveTheDate() {
       ],
 
       background: backgroundRef.current,
+
+      textLayer: textLayerRef.current,
       date: dateRef.current,
       heading: headingRef.current,
+
       flowerImage: flowerImageRef.current,
+
       templeLayer: templeLayerRef.current,
       templeImage: templeImageRef.current,
     })
@@ -62,6 +68,8 @@ export default function SaveTheDate() {
     >
       <div className="save-the-date__artboard">
 
+        {/* BACKGROUND */}
+
         <img
           className="save-the-date__background"
           src={assets.background}
@@ -73,33 +81,42 @@ export default function SaveTheDate() {
           fetchPriority="high"
         />
 
-        <img
-          className="save-the-date__date"
-          src={assets.date}
-          width="2551"
-          height="864"
-          alt="18 February 2027"
-          ref={dateRef}
-        />
+        {/* TEXT LAYER */}
 
-        <h1
-          className="save-the-date__heading"
-          ref={headingRef}
+        <div
+          className="save-the-date__text-layer"
+          ref={textLayerRef}
         >
           <img
-            className="save-the-date__heading-image"
-            src={assets.heading}
-            width="2410"
-            height="944"
-            alt=""
-            aria-hidden="true"
-            ref={headingImageRef}
+            className="save-the-date__date"
+            src={assets.date}
+            width="2551"
+            height="864"
+            alt="18 February 2027"
+            ref={dateRef}
           />
 
-          <span>
-            Save the Date — Scroll to know more
-          </span>
-        </h1>
+          <h1
+            className="save-the-date__heading"
+            ref={headingRef}
+          >
+            <img
+              className="save-the-date__heading-image"
+              src={assets.heading}
+              width="2410"
+              height="944"
+              alt=""
+              aria-hidden="true"
+              ref={headingImageRef}
+            />
+
+            <span>
+              Save the Date — Scroll to know more
+            </span>
+          </h1>
+        </div>
+
+        {/* FLORALS */}
 
         <div
           className="save-the-date__flower-layer"
@@ -114,6 +131,8 @@ export default function SaveTheDate() {
             ref={flowerImageRef}
           />
         </div>
+
+        {/* TEMPLE */}
 
         <div
           className="save-the-date__temple-layer"

@@ -1,3 +1,4 @@
+
 /* MAIN SCENE */
 
 .save-the-date {
@@ -50,6 +51,18 @@
   will-change: opacity;
 }
 
+/* TEXT LAYER */
+
+.save-the-date__text-layer {
+  position: absolute;
+  z-index: 5;
+
+  inset: 0;
+
+  pointer-events: none;
+  will-change: opacity;
+}
+
 /* DATE */
 
 .save-the-date__date {
@@ -87,6 +100,7 @@
   display: block;
   width: 100%;
   height: auto;
+
   object-fit: contain;
 }
 
@@ -139,13 +153,12 @@
   position: absolute;
   z-index: 3;
 
-  top: 23.1%;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
 
   overflow: hidden;
   transform-origin: 50% 90%;
+
+  pointer-events: none;
 }
 
 /* TEMPLE IMAGE */
@@ -153,16 +166,20 @@
 .save-the-date__temple {
   position: absolute;
 
-  height: 102.5%;
+  /*
+   * Equivalent to the original:
+   * height: 102.5% of the old temple layer.
+   */
+  height: 78.8225%;
   width: auto;
   max-width: none;
 
   left: 50%;
-  bottom: -2.5%;
+  bottom: -1.9225%;
 
   margin: 0;
 
-  /* Keep horizontal centering in CSS only */
+  /* Horizontal centering stays in CSS only. */
   transform: translateX(-50%);
   transform-origin: 50% 90%;
 
