@@ -1,8 +1,12 @@
 
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
 gsap.registerPlugin(ScrollTrigger)
+
+ScrollTrigger.config({
+  ignoreMobileResize: false,
+});
+
 
 function waitForImage(image) {
   if (!image) return Promise.resolve()
@@ -144,22 +148,21 @@ export function createSaveTheDateAnimation({
 
       /* SCROLL-DRIVEN ANIMATION */
 
-      zoom = gsap.timeline({
-        scrollTrigger: {
-          trigger: scene,
-          start: 'top top',
+     zoom = gsap.timeline({
+  scrollTrigger: {
+    trigger: scene,
+    start: 'top top',
 
-          end: () =>
-            `+=${Math.round(window.innerHeight * 3)}`,
+    end: () =>
+      `+=${Math.round(scene.clientHeight * 3)}`,
 
-          pin: scene,
-          pinSpacing: true,
-
-          scrub: 0.2,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      })
+    pin: scene,
+    pinSpacing: true,
+    scrub: 0.2,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+  },
+});
 
       // TEXT FADES OUT DURING THE FIRST 4% OF SCROLL.
       // This controls the wrapper, not its individual children.

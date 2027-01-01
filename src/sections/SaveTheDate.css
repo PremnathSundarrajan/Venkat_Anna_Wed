@@ -4,9 +4,14 @@
 .save-the-date {
   position: relative;
   width: 100%;
+
+  /* Fallback for older browsers */
   height: 100vh;
-  height: 100svh;
-  min-height: 100svh;
+  min-height: 100vh;
+
+  /* Track the actual visible mobile viewport */
+  height: 100dvh;
+  min-height: 100dvh;
 
   display: flex;
   justify-content: center;
@@ -16,7 +21,6 @@
   isolation: isolate;
   background: #f5e8d1;
 }
-
 /* ARTBOARD */
 
 .save-the-date__artboard {
@@ -187,13 +191,12 @@
   will-change: transform;
 }
 
-/* MOBILE */
-
 @media (max-width: 480px) {
   .save-the-date {
     width: 100%;
-    height: 100svh;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
   }
 
   .save-the-date__artboard {
@@ -205,7 +208,6 @@
     aspect-ratio: 4723 / 8711;
   }
 }
-
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {

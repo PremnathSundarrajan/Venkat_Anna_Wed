@@ -20,30 +20,42 @@
 }
 
 html {
+  width: 100%;
   scroll-behavior: auto;
 }
 
 body {
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   overflow-x: hidden;
 
   background:
-    radial-gradient(ellipse at 9% 12%, rgb(200 164 112 / 14%), transparent 29rem),
-    radial-gradient(ellipse at 91% 87%, rgb(176 125 100 / 11%), transparent 32rem),
+    radial-gradient(
+      ellipse at 9% 12%,
+      rgb(200 164 112 / 14%),
+      transparent 29rem
+    ),
+    radial-gradient(
+      ellipse at 91% 87%,
+      rgb(176 125 100 / 11%),
+      transparent 32rem
+    ),
     #f5eee2;
 }
 
-#root {
+#root,
+main {
   width: 100%;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 main {
   display: block;
-  width: 100%;
-  min-height: 100svh;
 }
+
 button,
 a {
   font: inherit;
