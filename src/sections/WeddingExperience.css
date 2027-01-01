@@ -1,0 +1,371 @@
+/* =========================================================
+   ONE SHARED VIEWPORT — ONE PIN
+   ========================================================= */
+
+.wedding-experience {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  min-height: 100lvh;
+  margin: 0;
+  padding: 0;
+}
+
+.wedding-experience__stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  min-height: 100lvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f5e8d1;
+}
+
+/* =========================================================
+   SCENE 1 — ORIGINAL SAVE THE DATE COMPOSITION
+   ========================================================= */
+
+.save-the-date {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f5e8d1;
+}
+
+.save-the-date__artboard {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  flex: 0 0 auto;
+  aspect-ratio: 4723 / 8711;
+  overflow: hidden;
+  background: #f5e8d1;
+}
+
+.save-the-date__background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+  will-change: opacity;
+}
+
+.save-the-date__text-layer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.save-the-date__date {
+  position: absolute;
+  z-index: 2;
+  top: 2.4%;
+  left: 22.62%;
+  width: 56.37%;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.save-the-date__heading {
+  position: absolute;
+  z-index: 2;
+  top: 11.73%;
+  left: 23.5%;
+  width: 53.24%;
+  margin: 0;
+  will-change: transform, opacity;
+}
+
+.save-the-date__heading-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.save-the-date__heading span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.save-the-date__flower-layer {
+  position: absolute;
+  z-index: 1;
+  top: 36%;
+  left: 50%;
+  width: 150%;
+  transform: translateX(-50%);
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.save-the-date__florals {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.84;
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+
+/* Full-artboard clip lets the temple travel above its original crop. */
+.save-the-date__temple-layer {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 90%;
+  pointer-events: none;
+}
+
+.save-the-date__temple {
+  position: absolute;
+  height: 78.8225%;
+  width: auto;
+  max-width: none;
+  left: 50%;
+  bottom: -1.9225%;
+  margin: 0;
+  transform: translateX(-50%);
+  transform-origin: 50% 90%;
+  object-fit: contain;
+  will-change: transform;
+}
+
+/* =========================================================
+   SCENE 2 — FINAL INVITATION ARTWORK
+   Portrait artwork remains centered and fills the screen height.
+   On a narrow phone its sides are safely cropped by the stage,
+   rather than leaving an uncovered strip.
+   ========================================================= */
+
+.scene-two {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fbf8ee;
+}
+
+.scene-two__artboard {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  flex: 0 0 auto;
+  aspect-ratio: 1138 / 2048;
+  overflow: hidden;
+  background: #fbf8ee;
+}
+
+.scene-two__background {
+  position: absolute;
+  z-index: 0;
+
+  top: -2.5%;
+  left: -2.5%;
+
+  display: block;
+  width: 105%;
+  height: 105%;
+
+  object-fit: fill;
+  object-position: center;
+
+  will-change: transform, opacity;
+}
+
+/* Couple: visible head starts around 39–40% of the artboard. */
+.scene-two__couple {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  height: 66%;
+  width: auto;
+  max-width: 94%;
+  display: block;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
+  will-change: transform, opacity;
+}
+
+/* TOP TYPOGRAPHY */
+
+.scene-two__with-joy {
+  position: absolute;
+  z-index: 7;
+  top: 6.7%;
+  left: 50%;
+  width: 30%;
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+
+.scene-two__names {
+  position: absolute;
+  z-index: 7;
+  top: 10.5%;
+  left: 50%;
+  width: 30%;
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+
+.scene-two__invitation {
+  position: absolute;
+  z-index: 7;
+  top: 31.5%;
+  left: 50%;
+  width: 82%;
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+
+/* GRADIENT 1: behind the foreground flowers, blending the couple. */
+.scene-two__gradient {
+  position: absolute;
+  left: 0;
+  bottom: -4%;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.scene-two__gradient--one {
+  z-index: 3;
+}
+
+/* FLOWERS: foreground layer between the two fade overlays. */
+.scene-two__flower {
+  position: absolute;
+  z-index: 4;
+  bottom: -4%;
+  display: block;
+  width: 78%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.scene-two__flower--left {
+  left: -22%;
+}
+
+.scene-two__flower--right {
+  right: -22%;
+}
+
+/* GRADIENT 2: foreground fade over the flowers, matching reference. */
+.scene-two__gradient--two {
+  z-index: 5;
+  bottom: -4%;
+}
+
+/* =========================================================
+   FLASH OVERLAYS — ABOVE BOTH SCENES
+   ========================================================= */
+
+.wedding-experience__flash-glow {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 78%;
+  width: clamp(220px, 42vmin, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 100%) 0%,
+    rgb(255 250 228 / 98%) 18%,
+    rgb(255 224 167 / 88%) 38%,
+    rgb(255 202 120 / 48%) 58%,
+    rgb(255 224 175 / 12%) 72%,
+    transparent 78%
+  );
+  filter: blur(5px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.wedding-experience__flash-wash {
+  position: absolute;
+  z-index: 21;
+  inset: 0;
+  background: #fffaf0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .wedding-experience,
+  .wedding-experience__stage {
+    width: 100%;
+    height: 100lvh;
+    min-height: 100lvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-the-date__date,
+  .save-the-date__heading,
+  .save-the-date__florals,
+  .save-the-date__temple,
+  .scene-two__background,
+  .scene-two__couple,
+  .scene-two__with-joy,
+  .scene-two__names,
+  .scene-two__invitation,
+  .scene-two__flower,
+  .scene-two__gradient,
+  .wedding-experience__flash-glow,
+  .wedding-experience__flash-wash {
+    animation: none !important;
+    transition: none !important;
+  }
+}

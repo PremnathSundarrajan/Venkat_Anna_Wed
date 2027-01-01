@@ -1,9 +1,11 @@
-import SaveTheDate from './sections/SaveTheDate.jsx'
+import WeddingExperience from './sections/WeddingExperience'
 
-export default function App() {
+function App() {
   return (
     <main>
-      <SaveTheDate />
+      <WeddingExperience />
     </main>
   )
 }
+
+export default App
