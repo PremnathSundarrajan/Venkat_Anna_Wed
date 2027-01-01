@@ -382,7 +382,7 @@ export function createWeddingExperienceAnimation({
          5. MASTER SCROLL TIMELINE
       ===================================== */
 
-      const revealStartTime = 2.35
+      const revealStartTime = 1.8
 
       master = gsap.timeline({
         scrollTrigger: {
@@ -431,18 +431,24 @@ export function createWeddingExperienceAnimation({
          PHASE 2: TEMPLE ZOOMS INTO ENTRANCE
       ===================================== */
 
-      master.to(
-        templeImage,
-        {
-          scale: 5.2,
-          yPercent: -45,
-          transformOrigin: '50% 90%',
-          duration: 1.5,
-          ease: 'none',
-        },
-        0.05
-      )
+master.to(
+  templeImage,
+  {
+    scale: 5.2,
 
+    // Move the temple slightly lower on mobile
+    // so its bottom fills the viewport.
+    yPercent: () =>
+      window.matchMedia('(max-width: 480px)').matches
+        ? -35
+        : -45,
+
+    transformOrigin: '50% 90%',
+    duration: 1.5,
+    ease: 'none',
+  },
+  0.05
+)
 
       /* =====================================
          PHASE 3: GOLDEN FLASH
