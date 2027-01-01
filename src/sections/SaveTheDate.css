@@ -1,17 +1,12 @@
 
-/* MAIN SCENE */
-
 .save-the-date {
   position: relative;
   width: 100%;
 
-  /* Fallback for older browsers */
+  /* Stable height, even when mobile browser bars collapse */
   height: 100vh;
-  min-height: 100vh;
-
-  /* Track the actual visible mobile viewport */
-  height: 100dvh;
-  min-height: 100dvh;
+  height: 100lvh;
+  min-height: 100lvh;
 
   display: flex;
   justify-content: center;
@@ -194,9 +189,8 @@
 @media (max-width: 480px) {
   .save-the-date {
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 100dvh;
+    height: 100lvh;
+    min-height: 100lvh;
   }
 
   .save-the-date__artboard {
